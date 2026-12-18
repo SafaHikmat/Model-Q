@@ -1,0 +1,217 @@
+{
+  "config": "B_R34x3_flip4",
+  "members": [
+    [
+      [
+        "r34",
+        2026
+      ],
+      "id"
+    ],
+    [
+      [
+        "r34",
+        2026
+      ],
+      "h"
+    ],
+    [
+      [
+        "r34",
+        2026
+      ],
+      "v"
+    ],
+    [
+      [
+        "r34",
+        2026
+      ],
+      "hv"
+    ],
+    [
+      [
+        "r34",
+        2027
+      ],
+      "id"
+    ],
+    [
+      [
+        "r34",
+        2027
+      ],
+      "h"
+    ],
+    [
+      [
+        "r34",
+        2027
+      ],
+      "v"
+    ],
+    [
+      [
+        "r34",
+        2027
+      ],
+      "hv"
+    ],
+    [
+      [
+        "r34",
+        2028
+      ],
+      "id"
+    ],
+    [
+      [
+        "r34",
+        2028
+      ],
+      "h"
+    ],
+    [
+      [
+        "r34",
+        2028
+      ],
+      "v"
+    ],
+    [
+      [
+        "r34",
+        2028
+      ],
+      "hv"
+    ]
+  ],
+  "frozen_per_dataset": {
+    "CASIA": {
+      "threshold_primary": 0.393,
+      "threshold_low_miss": 0.363,
+      "block32_threshold": 0.74,
+      "detection_threshold": 0.634,
+      "Validation": {
+        "primary_macro_f1": 0.720644427382758,
+        "low_miss": {
+          "threshold": 0.363,
+          "macro_f1": 0.7204608354243486,
+          "zero_overlap": 65,
+          "au_pixel_fp_rate": 0.009984856400449276,
+          "au_images_with_alarm": 148
+        },
+        "block32": {
+          "threshold": 0.74,
+          "macro_block_F1": 0.7488517168721655,
+          "zero_overlap": 76,
+          "Au_block_FP": 0.009980018244211807,
+          "Au_images_with_alarm": 81
+        },
+        "detection_chosen": {
+          "threshold": 0.634,
+          "accuracy": 0.9162995594713657,
+          "balanced_accuracy": 0.9160439686338409,
+          "Au_flagged": 54,
+          "Au_total": 656,
+          "Tp_missed": 41,
+          "Tp_total": 479
+        },
+        "detection_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.9110132158590308,
+          "balanced_accuracy": 0.9148505524721218,
+          "Au_flagged": 72,
+          "Au_total": 656,
+          "Tp_missed": 29,
+          "Tp_total": 479
+        }
+      }
+    },
+    "IMD2020": {
+      "threshold_primary": 0.698,
+      "threshold_low_miss": 0.698,
+      "block32_threshold": 0.855,
+      "detection_threshold": 0.973,
+      "Validation": {
+        "primary_macro_f1": 0.5883279563413757,
+        "low_miss": {
+          "threshold": 0.698,
+          "macro_f1": 0.5883279563413756,
+          "zero_overlap": 14,
+          "au_pixel_fp_rate": 0.009990120268850135,
+          "au_images_with_alarm": 37
+        },
+        "block32": {
+          "threshold": 0.855,
+          "macro_block_F1": 0.6146340809806488,
+          "zero_overlap": 20,
+          "Au_block_FP": 0.009956321882927388,
+          "Au_images_with_alarm": 31
+        },
+        "detection_chosen": {
+          "threshold": 0.973,
+          "accuracy": 0.776824034334764,
+          "balanced_accuracy": 0.8358104674796748,
+          "Au_flagged": 3,
+          "Au_total": 41,
+          "Tp_missed": 49,
+          "Tp_total": 192
+        },
+        "detection_at_0.5": {
+          "threshold": 0.5,
+          "accuracy": 0.8454935622317596,
+          "balanced_accuracy": 0.6089303861788617,
+          "Au_flagged": 31,
+          "Au_total": 41,
+          "Tp_missed": 5,
+          "Tp_total": 192
+        }
+      }
+    }
+  },
+  "selection": {
+    "rule": "highest mean of CASIA and IMD2020 constrained Validation macro F1; both caps met",
+    "score_mean_f1": 0.6544861918620668
+  },
+  "checkpoints": {
+    "r18_2026": {
+      "path": "C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\10_Q95_TRAIN\\checkpoints\\q95_r18_seed2026_FULL100\\best_checkpoint.pt",
+      "sha256": "706e148facb999edbbbf5af11c4454f7d7d36a22e5bcabf7df1e0ab914eb57cf",
+      "epoch": 83
+    },
+    "r18_2027": {
+      "path": "C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\10_Q95_TRAIN\\checkpoints\\q95_r18_seed2027_FULL100\\best_checkpoint.pt",
+      "sha256": "b151b742ec7718282e92689efb7233211468abfbeac6a3e7d5a1fc04364314a6",
+      "epoch": 75
+    },
+    "r18_2028": {
+      "path": "C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\10_Q95_TRAIN\\checkpoints\\q95_r18_seed2028_FULL100\\best_checkpoint.pt",
+      "sha256": "6e73f0c05e1e561bd1bfc79722362e2d2f63a8f3969f32469c0849a2f7987d9c",
+      "epoch": 74
+    },
+    "r34_2026": {
+      "path": "C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\10_Q95_TRAIN\\checkpoints\\q95_r34_seed2026_FULL100\\best_checkpoint.pt",
+      "sha256": "f97a49360a266cd305f2a49974263eb9b5179e2d83d7f1f33ad522b5d9a5486c",
+      "epoch": 86
+    },
+    "r34_2027": {
+      "path": "C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\10_Q95_TRAIN\\checkpoints\\q95_r34_seed2027_FULL100\\best_checkpoint.pt",
+      "sha256": "3c5ce0e329c4e6272aa5a836428ac767aa5144e705e21a4741e44a120d37e98c",
+      "epoch": 75
+    },
+    "r34_2028": {
+      "path": "C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\10_Q95_TRAIN\\checkpoints\\q95_r34_seed2028_FULL100\\best_checkpoint.pt",
+      "sha256": "2d2580ef2b91bdead91df179c20427661fb78cfcda0bfa89fe36679def2f0af2",
+      "epoch": 60
+    }
+  },
+  "data_root": "D:\\dataset\\CASIA2_IMD2020_Q95",
+  "q95_manifest_sha256": "367c0a8f0b9c27a0ab55e2fd2745cf97937784fbc79b8bb0450398c63214f378",
+  "program_sha256": "867cc250a52197c16fd9c5288e2076a68a9db5fd69e12bd94ff2a0b054346e99",
+  "engine_sha256": "782a931e4888c7faf5e01d84fad9a9fca82f5581e057b9059220b7638f2b4d7e",
+  "joint_engine_sha256": "b517472d8b954cfd31cbd20ab17bce05f0bb204c809cfe8b3d5c102fc5a94969",
+  "frozen_on": "2026-11-29 11:22:01",
+  "selected_on": "Validation only; rules predeclared in the file header",
+  "Test": "not read. Stage B (Test, once) runs only after the supervisor decides."
+}

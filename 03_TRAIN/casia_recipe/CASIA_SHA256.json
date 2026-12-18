@@ -1,0 +1,8 @@
+{
+  "13_ResNet18_Baseline_512/masked_pooling_baseline_512.py": "c3034520cdfb79649c3716f7d10c6e4951e3602cc3bfd17587616723e0ed2117",
+  "13_ResNet18_Baseline_512/resnet18_baseline_512.py": "aaad39dbce1a49e49eb5c48ebbde00d1b25fed267fcd5fa331ba968f4077f4e6",
+  "39_ResNet18_RGB_SRM_Recipe_512/resnet18_srm38.py": "50eaac9e868ad37aa561c8d608d3c937b5c04e10a8bd7df0625c6b9f39f74b88",
+  "39_ResNet18_RGB_SRM_Recipe_512/srm_math38.py": "149b6904459ea9bcef2066dad33665ffa67392de0af959c37ebeef948d2b25f9",
+  "f1_tools_512.py": "cc0633a22ab88e498f524450fcb18a7e7abf564dd5cf7d9ddedba5169d4355bf",
+  "recipe46.py": "619219e3ae4405cb6baa678d471de375ccdce50812d60282758103fbe5f13917"
+}

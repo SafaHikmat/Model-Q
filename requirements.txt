@@ -1,0 +1,10 @@
+# Exact versions used in the paper: Python 3.14.4, torch 2.14.0, torchvision 0.29.0, numpy 2.5.2,
+# opencv-python 5.0.0, pillow 12.3.0, scikit-learn 1.9.1. predict.py was also tested with torch 2.15 (CPU).
+torch>=2.4
+torchvision>=0.19
+numpy>=1.26
+pillow>=10.0
+# needed only by the training and evaluation scripts:
+opencv-python>=4.9
+scikit-learn>=1.4
+matplotlib>=3.8
