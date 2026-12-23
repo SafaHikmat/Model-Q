@@ -1,26 +1,4 @@
 # -*- coding: utf-8 -*-
-"""
-Step 3c: re-save ALL images (Au and Tp, CASIA and IMD2020) through ONE
-identical path, so every file has the same JPEG quantization table.
-
-THESIS NOTES:
-- Reason: the metadata check (09_METADATA_SHORTCUT) showed that JPEG
-  quantization tables still reveal the class in CASIA (AUC 0.999).
-  CASIA authentic and tampered images were saved with different JPEG
-  tables. This existed before our conversion (AUC 0.970).
-- Each image is read from its ORIGINAL source file (not from the step-2
-  output), so every image is saved by us exactly once:
-      Pillow open -> convert("RGB") -> JPEG quality 95, subsampling 4:4:4
-- Masks are copied byte-for-byte from the step-2 merged folder
-  (CASIA2_IMD2020_Merged, including the 5 fixed IMD2020 masks).
-- Splits, file names and folder layout are the same as step 2.
-- Checks: image size unchanged, image size == mask size, every output
-  has the same quantization table, PSNR on a Validation sample.
-- Nothing in the source folders or in the step-2 folder is changed.
-
-DRY_RUN = True: only the PSNR check on a Validation sample (in memory)
-and the counts. Nothing is written.
-"""
 import csv
 import io
 import random

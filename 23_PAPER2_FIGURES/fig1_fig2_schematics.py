@@ -1,7 +1,3 @@
-"""Paper 2 - Fig. 1 (protocol) and Fig. 2 (architecture), drawn with matplotlib only.
-Put this file in  IMD2020بري فاينل\\23_PAPER2_FIGURES\\fig1_fig2_schematics.py  and run with F5.
-Writes fig1_protocol.png and fig2_architecture.png in the same folder. No data files are read.
-"""
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")

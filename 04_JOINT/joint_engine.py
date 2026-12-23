@@ -1,18 +1,3 @@
-"""Joint CASIA v2 + IMD2020 training engine (pilot: one model).
-
-Everything that defines the recipe comes UNCHANGED from 03_TRAIN (imd_engine.py + casia_recipe/):
-model, loss, optimizer, schedule, AMP, EMA, crops, augmentation, native validation, metrics.
-Only the data changes: Train = CASIA v2 Train + IMD2020 Train (plain union, each image once per epoch).
-
-Data access:
-  CASIA  : exactly as the CASIA native training (native_inputs45.load_inventory on the frozen v2
-           manifests, SHA256 of every file checked before decoding, cv2 decode, BGR->RGB, binary GT).
-  IMD2020: exactly as 03_TRAIN (frozen SPLIT.py CSVs, PIL rules of 02_DATA_CHECK).
-  Test rows of both datasets never enter the read allowlist.
-Validation: CASIA Validation and IMD2020 Validation are evaluated separately, each with its own
-threshold chosen on its own Validation (Au pixel FP cap 1%).
-Selection: mean of the two constrained macro F1 values; an epoch is eligible only if BOTH caps are met.
-"""
 from contextlib import closing
 from pathlib import Path
 import copy

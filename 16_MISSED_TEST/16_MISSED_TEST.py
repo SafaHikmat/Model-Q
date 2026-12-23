@@ -1,18 +1,3 @@
-"""Stage16 - How many Test images did the final model miss?
-Reads ONLY the saved Test outputs of stage15 (histograms.npz + summary.json).
-It does NOT load any model and does NOT open any Test image. Nothing is chosen here:
-the thresholds are the frozen ones that stage15 already used.
-
-Two kinds of "missed" tampered image:
-  detection miss : detection probability < frozen detection threshold (the image is called authentic)
-  zero overlap   : the mask has NO correct tampered pixel at the frozen primary pixel threshold
-  both           : missed by detection AND zero overlap (fully missed)
-Also: weak localization = pixel F1 < 0.5 at the primary threshold.
-
-Run in Python IDLE with F5.
-Put this file in  C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\16_MISSED_TEST\\16_MISSED_TEST.py
-Output:           16_MISSED_TEST\\reports\\  (summary table .txt + .csv, and a list of missed images per part)
-"""
 from pathlib import Path
 import csv
 import json

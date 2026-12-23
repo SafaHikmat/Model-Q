@@ -1,21 +1,3 @@
-"""IDLE/F5: Stage56 - choose the final ensemble on Validation, then ONE Test run.
-
-Predeclared (2026-11-05, before any Stage56 number was seen):
-  A_R18x3_flip4   ResNet18+SRM seeds 2026/2027/2028 x 4 flips  (= stage52 D, must reproduce 0.7860)
-  B_R34x3_flip4   ResNet34+SRM seeds 2026/2027/2028 x 4 flips
-  C_all6_flip4    all six models x 4 flips (24 passes)
-Rule: pick the config with the highest Validation macro pixel F1 under the Au pixel FP cap 1%.
-Two thresholds are frozen for it on Validation:
-  primary  = threshold of the best Validation macro F1
-  low_miss = lowest threshold whose Validation macro F1 is within 0.002 of the best (fewer missed images)
-Block level (32x32, block score = max probability, block tampered if it holds any GT pixel):
-  threshold = best Validation macro block F1 under Au block FP <= 1%.
-Single-model configs are computed only as reproduction checks.
-No training. No weights change. Test is read once, only in MODE='TEST'.
-
-Put this file in the SAME folder as 52_ensemble_tta.py and 53_block_maps.py.
-Order: MODE='SMOKE' -> 'VALIDATION' -> 'TEST'.
-"""
 from datetime import datetime
 from pathlib import Path
 import gc
@@ -227,7 +209,7 @@ def run(folder, e52, e53):
             print(f"{n} minus A: {p['mean_difference']:+.4f} (95% CI {p['CI95_low']:+.4f} to {p['CI95_high']:+.4f})")
         print(f"\nCHOSEN = {best['config']} | primary {best['threshold']} | low-miss {low_t} "
               f"(F1 {low_m['macro_f1']:.4f}, zero {low_m['zero_overlap']}) | block32 {bbest['threshold']} (F1 {bbest['macro_block_F1']:.4f})")
-        print('STATUS = ENS56_VALIDATION_PASSED | send summary.json', flush=True); return
+        print('STATUS = ENS56_VALIDATION_PASSED', flush=True); return
 
     name = frozen['config']; a = arrays[name]
     native.require(len(rows) == 2413, 'Wrong Test inventory')
@@ -245,7 +227,7 @@ def run(folder, e52, e53):
     print(f"TEST {name} | primary t={frozen['threshold_primary']} F1={primary['macro_f1']:.4f} zero={primary['zero_overlap']} | "
           f"low-miss t={frozen['threshold_low_miss']} F1={low['macro_f1']:.4f} zero={low['zero_overlap']} | "
           f"block32 F1={block['macro_block_F1']:.4f} | AUC={primary['detection']['AUC']:.4f}", flush=True)
-    print('STATUS = ENS56_TEST_PASSED | send summary.json', flush=True)
+    print('STATUS = ENS56_TEST_PASSED', flush=True)
 
 
 def main():

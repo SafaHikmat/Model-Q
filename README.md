@@ -53,7 +53,7 @@ original file name, original format and size, and the path of the re-saved file 
 
 ## Scripts used in the paper (in order)
 
-The scripts are released as they were run. They were written for Windows and Python IDLE (F5).
+The scripts are released as they were run; only their header comments were removed for this release (the table below says what each script does). They were written for Windows and Python IDLE (F5).
 Each one has a SETTINGS block at the top: set the data paths there before running.
 Most scripts first run with `MODE = 'SMOKE'` (a few images) and then with `MODE = 'FULL'`.
 They also check file hashes (SHA-256), so a changed input file stops the run on purpose.
@@ -68,13 +68,13 @@ They also check file hashes (SHA-256), so a changed input file stops the run on 
 | 6 | `12_Q95_ENSEMBLE/12_ENSEMBLE_Q95.py` | Chooses the ensemble and freezes thresholds on validation data | 4.3 |
 | 7 | `15_Q95_TEST/15_TEST_Q95.py` | One-time test of Model-Q and Model-O (original and re-saved files, CASIA v1.0) | 5.1, Table 3 |
 | 8 | `21_PAIRED_BOOTSTRAP/21_PAIRED_BOOTSTRAP.py` | Paired cluster bootstrap, Model-Q vs Model-O | 5.2, Table 4 |
-| 9 | `16_MISSED_TEST/16_MISSED_TEST.py` | Missed images and small tampered areas | 5.3, Table 5 |
+| 9 | `16_MISSED_TEST/16_MISSED_TEST.py` | Missed images and small tampered areas | 5.1, 5.3, Table 3 |
 | 10 | `27_FIG3_EXAMPLES/27_FIG3_EXAMPLES.py` | Example maps (Fig. 3) | 5.3 |
 | 11 | `24_TRUFOR_V1/24_TRUFOR_V1.py`, `25_CATNET_V1/25_CATNET_V1.py` | TruFor and CAT-Net on CASIA v1.0 with our metric code | 5.4 |
-| 12 | `26_COMPARE_METHODS/26_COMPARE_METHODS.py` | Comparison table and bootstrap | 5.4, Table 6 |
+| 12 | `26_COMPARE_METHODS/26_COMPARE_METHODS.py` | Comparison table and bootstrap | 5.4, Table 5 |
 | 13 | `17_Q95_JPEG/`, `19_IMD_JPEG/` | JPEG re-compression tests (Q95, 85, 75, 65) | 5.5, Fig. 4 |
-| 14 | `20_V1_JPEG/20_V1_JPEG_FINAL.py`, `20b_V1_Q100_444.py` | CASIA v1.0 at Q100 with 4:4:4 and 4:2:0 | 5.5, Table 7 |
-| 15 | `22_ORIG_CONTROL/TRAIN_ORIG_CONTROL.py`, `22b_TEST_CONTROL.py`, `22c_TEST_CONTROL_SEEDS.py` | Control-O: trained on original files, tested against the matching Model-Q member | 4.5, 5.6, Table 8 |
+| 14 | `20_V1_JPEG/20_V1_JPEG_FINAL.py`, `20b_V1_Q100_444.py` | CASIA v1.0 at Q100 with 4:4:4 and 4:2:0 | 5.5, Table 6 |
+| 15 | `22_ORIG_CONTROL/TRAIN_ORIG_CONTROL.py`, `22b_TEST_CONTROL.py`, `22c_TEST_CONTROL_SEEDS.py` | Control-O: trained on original files, tested against the matching Model-Q member | 4.5, 5.6, Table 7 |
 | 16 | `23_PAPER2_FIGURES/` | Figures 1, 2 and 4 | – |
 
 Shared code used by these scripts:

@@ -1,31 +1,3 @@
-"""Stage25 - CAT-Net v2 (public weights, IJCV 2022) on CASIA v1.0, with the same images, masks and metric code as our model.
-Run in Python IDLE with F5. Test only: no training, no threshold is chosen, no weights change.
-
-Why: a second published method under one protocol. CAT-Net's training lists (CAT-Net-main\\Splicing\\data) use CASIA v2,
-IMD2020, FantasticReality, tampCOCO and compRAISE, and contain no CASIA v1 file name, so CAT-Net is tested ONLY on CASIA v1.0.
-
-Fixed BEFORE running (predeclared; the result is reported whatever it is):
-  model      CAT-Net full v2   CAT-Net-main\\trained weight\\CAT_full_v2.pth.tar   (their config experiments\\CAT_full.yaml)
-  images     stage60 inventory (Au 800 + Copy-Move 459 + Splicing 461), stage60 read_pair for the masks
-  input      exactly as CAT-Net's own test code (AbstractDataset._create_tensor, crop_size=None, grid_crop=True,
-             blocks RGB + DCTvol + qtable, DCT_channels=1): PIL RGB (x-127.5)/127.5, padded to a multiple of 8 with 127.5;
-             Y-channel quantised DCT coefficients and Y quantisation table read from the JPEG FILE (jpeglib instead of
-             jpegio: identical numbers, checked on 18 JPEGs), DCT volume T=20. A non-JPEG file is first saved as JPEG
-             quality 100, 4:4:4, as their dataset_arbitrary.py does.
-  output     as CAT-Net's own validate(): output upsampled bilinearly to the padded size, cropped to the image;
-             tamper logit = out[1] - out[0] (softmax(out)[1] = sigmoid of this).
-             CAT-Net has no detection head: detection logit = maximum of the tamper logit map (stated in the paper).
-  metrics    stage67 Collector + evaluate (the same code as our model and TruFor), all thresholds 0.5.
-  conditions original : original CASIA v1 files
-             Q100_420 : same JPEG 100 4:2:0 re-encoding as stage20b (OpenCV), then read back from the JPEG file
-             Q100_444 : same JPEG 100 4:4:4 re-encoding as stage20b (OpenCV), then read back from the JPEG file
-Order: MODE = 'SMOKE' (16 images) -> MODE = 'FULL' (1720 images x 3 conditions).
-Run it ONLY when nothing else uses the GPU (after the control run has finished).
-Packages (once, in the IDLE Shell; already done if that line printed 0):
-    import subprocess, sys; subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--no-deps', 'timm', 'yacs', 'pyyaml', 'jpeglib', 'torch-dct', 'tqdm'])
-Put this file in  C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\25_CATNET_V1\\25_CATNET_V1.py
-Output (inside this folder): reports\\test25_FULL\\<condition>\\histograms.npz + summary.json, reports\\test25_FULL_run_log.txt
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -239,7 +211,7 @@ def run(log):
                                              'results': {c: {k: res[c][k] for k in ('pooled_f1_0.5', 'macro_f1_0.5', 'macro_AP',
                                                                                     'detection_AUC', 'zero_overlap')}
                                                          for c in CONDITIONS}})
-        log('STATUS = TEST25_FULL_PASSED | send reports\\test25_FULL_run_log.txt')
+        log('STATUS = TEST25_FULL_PASSED')
 
 
 def main():

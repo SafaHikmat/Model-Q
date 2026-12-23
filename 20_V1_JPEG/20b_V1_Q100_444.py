@@ -1,24 +1,3 @@
-"""Stage20b - DIAGNOSTIC: does the drop at JPEG 100 on CASIA v1 come from chroma subsampling (4:2:0)?
-Run in Python IDLE with F5. Test only: no training, no threshold is chosen here, no weights change.
-This is a diagnostic. It does not replace any number of stage20, and it is not used in the comparison table.
-
-Why: in stage20 the final model fell from pooled F1 0.746 (original) to 0.650 at JPEG 100. The re-compression there
-uses OpenCV defaults, which store colour at 4:2:0. The final model was trained on images re-saved at 4:4:4.
-On CASIA v2 Test, 4:2:0 alone lowered the result at quality 95 from 0.711 (4:4:4) to 0.624 (4:2:0).
-
-Fixed BEFORE running (predeclared):
-  model, thresholds, images  exactly as stage20 (loaded with the stage20 / stage15 code)
-  conditions
-    Q100_420  OpenCV JPEG 100, 4:2:0 written explicitly. CHECK: must reproduce stage20 Q100
-              (pooled 0.6496 / macro 0.4126, tolerance 0.002); otherwise the program stops.
-    Q100_444  OpenCV JPEG 100, 4:4:4. The only change from Q100_420 is the chroma subsampling.
-  reading     if Q100_444 is close to the original (0.746), the drop at JPEG 100 comes mainly from 4:2:0.
-              If it stays close to 0.650, it does not. The result is reported whatever it is.
-Order: MODE = 'SMOKE' (~3 min) -> MODE = 'FULL' (~35 min).
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\20_V1_JPEG\\20b_V1_Q100_444.py
-Output (inside this folder): reports\\test20b_FULL\\summary.json and reports\\test20b_FULL_run_log.txt
-Run it ONLY when nothing else uses the GPU.
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -125,7 +104,7 @@ def run(log):
                     f"macro {r['macro_f1_primary']:.4f} vs {ref['macro_f1_primary']:.4f}")
                 require(abs(r['pooled_f1_0.5'] - ref['pooled_f1_0.5']) <= TOL and
                         abs(r['macro_f1_primary'] - ref['macro_f1_primary']) <= TOL,
-                        'CHECK FAILED: explicit 4:2:0 does not reproduce stage20 Q100. Stop and send the run log.')
+                        'CHECK FAILED: explicit 4:2:0 does not reproduce stage20 Q100. Stop.')
             summary = {'status': 'PART_PASSED' if MODE == 'FULL' else 'PART_SMOKE_PASSED', 'condition': c,
                        'mode': MODE, 'diagnostic_only': True, 'results': r, 'check_vs_stage20': check,
                        'minutes': (time.perf_counter() - t0) / 60, 'opencv': cv2.__version__,
@@ -152,7 +131,7 @@ def run(log):
                                                                                     'detection_AUC', 'zero_overlap')}
                                                          for c in CONDITIONS},
                                              'per_type': {c: res[c].get('per_type') for c in CONDITIONS}})
-        log('STATUS = TEST20b_FULL_PASSED | send reports\\test20b_FULL_run_log.txt')
+        log('STATUS = TEST20b_FULL_PASSED')
 
 
 def main():

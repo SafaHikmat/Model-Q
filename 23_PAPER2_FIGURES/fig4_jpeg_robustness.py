@@ -1,10 +1,3 @@
-"""Paper 2 - Fig. 4: JPEG robustness of Model-Q (final, re-saved files) and Model-O (previous, original files).
-Reads only saved summaries (no model, no GPU, no Test image):
-  CASIA v2.0: 17_Q95_JPEG (Model-Q), 08_JPEG_FINAL test67 v2_test_jpeg (Model-O), 15_Q95_TEST (original files)
-  IMD2020   : 19_IMD_JPEG new / old
-Put this file in  IMD2020بري فاينل\\23_PAPER2_FIGURES\\fig4_jpeg_robustness.py  and run with F5.
-Writes fig4_jpeg_robustness.png and jpeg_robustness_table.csv in the same folder.
-"""
 from pathlib import Path
 import csv
 import json

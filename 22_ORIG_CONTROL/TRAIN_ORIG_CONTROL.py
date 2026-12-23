@@ -1,29 +1,3 @@
-"""22_ORIG_CONTROL - control run for the second paper: the SAME recipe as q95_r34_seed2026_FULL100,
-but trained on the ORIGINAL files (TIF / BMP / PNG / original JPG) instead of the q95 re-saved files.
-Run in Python IDLE with F5.
-
-Order:  MODE = 'SMOKE' (about 10 min, must pass)  ->  MODE = 'FULL' (about 20-25 h, GPU free the whole time).
-If FULL is interrupted (power cut, restart): same settings + RESUME = True.
-
-Folder layout (this file in its own folder next to 10_Q95_TRAIN):
-    IMD2020بري فاينل\\03_TRAIN\\  04_JOINT\\  10_Q95_TRAIN\\TRAIN_Q95.py      (used unchanged, imported)
-    IMD2020بري فاينل\\22_ORIG_CONTROL\\TRAIN_ORIG_CONTROL.py                 (this file)
-Reports and checkpoints are written inside 22_ORIG_CONTROL (nothing is written on D:).
-
-The ONLY difference from q95_r34_seed2026_FULL100:
-  Images are read from 'source_path' of q95_manifest.csv (the original files) instead of 'image_path'.
-  This is the file version that the previous model (Model-O) was trained on.
-Kept IDENTICAL on purpose:
-  - model r34 + SRM, initial38 start, seed 2026, 100 epochs max / min 40 / patience 15, micro batch, AMP, EMA
-  - same frozen leakage-free Train/Validation rows, same masks (mask_path of the q95 manifest)
-  - same order of Train images, same crops, flips and JPEG augmentation per image and epoch: every random choice
-    is keyed on the q95 image name (row['key']), exactly as in the q95 run
-  - JPEG augmentation code imported from TRAIN_Q95.py (p 0.5, quality 60-95)
-  - selection rule (mean of CASIA and IMD2020 Validation macro F1 under Au pixel FP cap 1%).
-    Validation is read from the ORIGINAL files too, as a researcher training on the original data would do.
-Test: never in the read allowlist, never loaded. Test evaluation is a separate program after this run.
-Decided before the run: the result is reported in the paper whatever it is.
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path

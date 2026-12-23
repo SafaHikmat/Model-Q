@@ -1,17 +1,3 @@
-"""IMD2020 training engine - the CASIA native RGB+SRM recipe (stage47/48 ResNet18, stage55 ResNet34).
-
-What is copied UNCHANGED from CASIA (files in casia_recipe/, SHA256 checked at start):
-  model (ResNet18+SRM, U-Net decoder, masked detection head), loss/optimizer (recipe46.py),
-  metrics/threshold/schedule/loader helpers (f1_tools_512.py).
-What is re-written here line-for-line from CASIA native_inputs45 / native46_inputs / native47_engine
-(only the dataset access changes):
-  uniform 512 crop per image per epoch, centered black padding + valid mask, dihedral augmentation,
-  micro-batch 4 with weighted accumulation -> effective 8, AMP fp16, grad clip 1.0, EMA,
-  warmup 1 epoch + cosine floor 0.01, native Validation tiling 512 / stride 384 (mean logits, sigmoid after),
-  detection = max tile logit, selection = best Validation macro F1 under Au pixel FP cap 1%.
-Dataset access: images/masks read with the 02_DATA_CHECK rules (PIL, raw pixels -> RGB,
-mask P->L, max over RGB channels, >127). Only Train/Validation files are allowed; Test is never read.
-"""
 from contextlib import closing
 from pathlib import Path
 import copy

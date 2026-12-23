@@ -1,30 +1,4 @@
 # -*- coding: utf-8 -*-
-"""
-Merge CASIA v2 + IMD2020 into one dataset with Au / Tp / GT folders,
-inside each frozen split (train / validation / test).
-
-THESIS NOTES (keep for Chapter 3):
-- Supervisor's request: merge authentic with authentic and tampered with
-  tampered, to give the model more and more varied data.
-- Merging is done INSIDE each split. We reuse the frozen leakage-free
-  splits and never re-split, so an original photo and its tampered copies
-  stay in the same split.
-    CASIA split : D:\\dataset\\CASIA_Split_Original_v2 (protocol
-                  CASIA_ORIGINAL_RESOLUTION_EXPERIMENT_V2, native resolution)
-    IMD2020 split: Pictures\\IMD2020فاينل\\01_SPLIT\\reports (train/val/test.csv)
-- All non-JPEG images -> JPEG: all CASIA TIF files are tampered, CASIA BMP
-  files are authentic only, and IMD2020 PNG files are tampered only, so the
-  model could learn the file format (shortcut). Every TIF, BMP and PNG
-  image is converted with Pillow: convert("RGB"), JPEG quality 95,
-  subsampling 0 (4:4:4). Size is not changed, so masks still match.
-  Expected: CASIA TIF 2,986 + CASIA BMP 54 + IMD2020 PNG 197 = 3,237.
-- JPEG images and all masks are copied byte-for-byte (no re-encoding).
-- Group ID is kept for every image (CASIA canonical_ids, IMD2020
-  merged_group) and checked for leakage across splits.
-- Nothing in the source folders is changed.
-
-Run with DRY_RUN = True first (checks and counts only, nothing written).
-"""
 import csv
 import shutil
 import sys

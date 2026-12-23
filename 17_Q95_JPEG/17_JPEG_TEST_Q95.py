@@ -1,16 +1,3 @@
-"""Stage17 - JPEG robustness of the FINAL model (B_R34x3_flip4) on the CASIA v2 Test split.
-Same test as the old model's part 'v2_test_jpeg' in stage67, so the two can be compared directly:
-  - the ORIGINAL CASIA v2 Test files are decoded, then re-compressed IN MEMORY at JPEG 95 / 85 / 75 / 65
-    (the same s63.recompress function as stage67). Files on disk are never changed.
-  - models and thresholds are the frozen ones of stage12 (CASIA thresholds). NOTHING is chosen here.
-  - only the listed CASIA v2 Test files can be opened (read gate from stage15).
-This is a robustness measurement, predeclared like stage67; it is not used to choose anything.
-
-Run in Python IDLE with F5.  MODE = 'SMOKE' (~5 min, a few images)  ->  MODE = 'FULL' (~1.5-2 h).
-Run it ONLY when nothing else uses the GPU. If FULL already passed, it only prints the table again.
-Put this file in  C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\17_Q95_JPEG\\17_JPEG_TEST_Q95.py
-Output: 17_Q95_JPEG\\reports\\jpeg17_FULL\\summary.json  and  run_log_FULL.txt
-"""
 from datetime import datetime
 from pathlib import Path
 import gc
@@ -118,7 +105,7 @@ def run(log):
     E.atomic_json(folder / 'summary.json', summary)
     if MODE == 'FULL':
         table(log)
-        log('STATUS = JPEG17_FULL_PASSED | send reports\\run_log_FULL.txt')
+        log('STATUS = JPEG17_FULL_PASSED')
     else:
         log("STATUS = JPEG17_SMOKE_PASSED | now set MODE = 'FULL' (about 1.5-2 h)")
 

@@ -1,29 +1,4 @@
 # -*- coding: utf-8 -*-
-"""
-Metadata-only shortcut check: BEFORE vs AFTER the JPEG conversion.
-
-Question: can a simple model guess Au vs Tp from file information only,
-without looking at the image content?
-- AUC close to 0.5  -> metadata does not reveal the class (good).
-- AUC far above 0.5 -> a shortcut still exists.
-
-BEFORE = original source files (CASIA TIF/BMP/JPG, IMD2020 JPG/PNG)
-AFTER  = merged dataset (all JPEG q95)
-
-Rules:
-- Train on the Train split, report on the Validation split.
-- Test rows are removed first. No Test file is opened.
-- Only file headers are read (size, format, JPEG tables); pixels are not used.
-
-Feature sets:
-  F1 format       : file extension only
-  F2 geometry     : width, height, aspect, orientation, pixels
-  F3 file size    : file bytes, bytes per pixel
-  F4 jpeg tables  : JPEG quantization table means (quality clue)
-  F5 all          : F1 + F2 + F3 + F4
-Models: logistic regression and gradient-boosted trees (same idea as the
-earlier CASIA metadata-only reference, AUC 0.854 / 0.857).
-"""
 import csv
 import json
 import os

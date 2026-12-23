@@ -1,14 +1,3 @@
-"""IDLE/F5: Stage53 block-level maps of the frozen stage52 ensemble (D = 3 native RGB+SRM seeds x 4 flips).
-
-No training, no threshold choice here. For every image it saves, per block size (8, 16, 32, 64 px):
-  - block_score   = mean ensemble probability inside the block
-  - block_max     = max ensemble probability inside the block
-  - gt_fraction   = fraction of GT-tampered pixels inside the block
-Thresholds are chosen later from the Validation file only, then applied once to Test.
-
-Put this file in the SAME folder as 52_ensemble_tta.py.
-Order:  MODE = 'SMOKE'  ->  'VALIDATION'  ->  (send Validation file, wait for frozen thresholds)  ->  'TEST'
-"""
 from datetime import datetime
 from pathlib import Path
 import gc
@@ -118,7 +107,7 @@ def run(folder, e):
                       'config': CONFIG, 'block_sizes': list(BLOCK_SIZES), 'file': 'block_maps.npz',
                       'file_MB': round(size_mb, 2), 'thresholds_chosen_here': False,
                       'read_audit': audit_summary, 'weights_updated': False})
-    print(f'STATUS = BLOCKS53_{MODE}_PASSED | block_maps.npz = {size_mb:.1f} MB | send block_maps.npz', flush=True)
+    print(f'STATUS = BLOCKS53_{MODE}_PASSED | block_maps.npz = {size_mb:.1f} MB', flush=True)
 
 
 def main():

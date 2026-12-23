@@ -1,20 +1,3 @@
-"""Stage26 - Model-Q vs TruFor vs CAT-Net on CASIA v1.0 (original files, JPEG Q100 4:4:4, JPEG Q100 4:2:0).
-Run in Python IDLE with F5 (CPU only, about 1-2 minutes). No model, no GPU, no image is opened.
-Reads only saved per-image histograms (same stage67 Collector format for all three methods):
-  Model-Q : 15_Q95_TEST\\reports\\test15_FULL\\new_v1  and  20_V1_JPEG\\reports\\test20b_FULL\\Q100_444 / Q100_420
-  TruFor  : 24_TRUFOR_V1\\reports\\test24_FULL\\original / Q100_444 / Q100_420
-  CAT-Net : 25_CATNET_V1\\reports\\test25_FULL\\original / Q100_444 / Q100_420
-Fixed before running (nothing is chosen here):
-  - all methods at the same fixed threshold 0.5 (the published methods have no thresholds from our validation data),
-    plus pixel AP (no threshold) and detection AUC
-  - per tampered image: macro F1 at 0.5 and exact pixel AP; pooled F1 at 0.5 over all tampered pixels
-  - paired bootstrap per image (CASIA v1 has no group IDs; v1 images can share source photos: state this),
-    10,000 resamples, seed 2026, 95% percentile CI
-  - comparisons: (1) Model-Q minus each published method, per condition;
-                 (2) per method, original minus Q100 4:4:4 (re-save), and Q100 4:4:4 minus Q100 4:2:0 (chroma)
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\26_COMPARE_METHODS\\26_COMPARE_METHODS.py
-Results are saved in the same folder: methods_table.csv, methods_bootstrap.csv, run_log.txt
-"""
 from pathlib import Path
 import csv
 import numpy as np

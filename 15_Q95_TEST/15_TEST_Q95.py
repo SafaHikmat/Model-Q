@@ -1,30 +1,3 @@
-"""Stage15 - ONE-TIME Test of the final Q95 model, plus the fair 2 x 2 comparison with the old model.
-Run in Python IDLE with F5.   MODE = 'SMOKE' (~15 min, a few images per part)  ->  MODE = 'FULL' (~6-7 h, overnight).
-Run it ONLY when nothing else uses the GPU. A part that already passed is skipped, so after a crash press F5 again.
-
-Everything is frozen BEFORE this program; nothing is chosen here:
-  NEW model : stage12 B_R34x3_flip4 (q95_r34_seed2026/2027/2028_FULL100, 4 flips = 12 passes), thresholds from
-              12_Q95_ENSEMBLE\\reports\\ens12_VALIDATION_*\\frozen_choice_Q95.json (stage13 TTA kept scale 1.0).
-  OLD model : stage66 C_all6_flip4 (jointjpeg r18/r34 x 3 seeds, 24 passes), thresholds from
-              08_JPEG_FINAL\\reports\\ens66_VALIDATION_*\\frozen_choice_JPEG.json.
-  Test rows : the frozen leakage-free Test split in D:\\dataset\\CASIA2_IMD2020_Q95\\q95_manifest.csv
-              (CASIA v2 906 Tp + 1507 Au, IMD2020 398 Tp + 82 Au). Same images, two file versions:
-                q95      = the re-saved JPEG q95 files (D:\\dataset\\CASIA2_IMD2020_Q95\\test\\...)
-                original = the original files (source_path: CASIA_Split_Original_v2 TIF/JPG/BMP, IMD2020 JPG/PNG)
-              Same GT masks for both. Only the listed Test files can be opened (read gate).
-  CASIA v1  : cross-dataset set (never used for training), via the stage60 inventory, CASIA thresholds.
-
-Parts:
-  new_q95_casia, new_q95_imd, new_orig_casia, new_orig_imd, new_v1,
-  old_q95_casia, old_q95_imd, old_orig_casia, old_orig_imd
-Check: old_orig_* should reproduce the old Test results of stage67 (test67_FULL) - reported, small decoder
-differences (PIL here vs OpenCV in stage67) are allowed.
-Reported (as stage67): macro pixel F1 at the frozen primary threshold (main number) and at 0.5, pooled F1, pixel AP,
-block32 F1, zero-overlap, Au pixel FP, detection AUC, detection accuracy / balanced accuracy at the frozen threshold and
-at 0.5, 95% bootstrap CI (IMD2020 clustered by original photo), per tamper type.
-
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\15_Q95_TEST\\15_TEST_Q95.py
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -291,7 +264,7 @@ def finish(log):
     log(f"  CASIA v1 (cross-dataset): new F1 {v1n['macro_f1_primary']:.4f}, pooled@.5 {v1n['pooled_f1_0.5']:.4f}, AUC "
         f"{v1n['detection_AUC']:.4f}" + (f" | old F1 {v1o['macro_f1_primary']:.4f}, pooled@.5 {v1o['pooled_f1_0.5']:.4f}, "
                                           f"AUC {v1o['detection_AUC']:.4f}" if v1o else ''))
-    log('STATUS = TEST15_FULL_PASSED | send reports\\test15_FULL\\summary.json and run_log.txt')
+    log('STATUS = TEST15_FULL_PASSED')
 
 
 def main():

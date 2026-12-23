@@ -1,17 +1,3 @@
-"""Stage27 - Fig. 3 of paper 2: localization maps of Model-O and Model-Q on CASIA v2 Test images.
-Run in Python IDLE with F5 (GPU, about 5-10 min). Run it ONLY when nothing else uses the GPU.
-Nothing is chosen by looking at results; the examples follow a fixed rule (predeclared):
-  - pool A: the tampered CASIA v2 Test images that Model-O detected on the original file (at least one correct pixel)
-            but missed on the re-saved Q95 file (stage15 test15_FULL, frozen thresholds) -> 2 random images
-  - pool B: all other tampered CASIA v2 Test images -> 2 random images
-  - random generator numpy default_rng(2026); pool lists sorted by file name before drawing
-Columns: image | ground truth | Model-O, original file | Model-O, re-saved Q95 file | Model-Q, re-saved Q95 file
-Maps: the frozen ensembles of stage15 (Model-O 24 passes, Model-Q 12 passes), binary at each model's frozen CASIA
-threshold; the F1 of each map is printed under it (same F1 rule as stage67).
-The maps are saved first (fig3_maps.npz); if that file exists the figure is redrawn without the GPU.
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\27_FIG3_EXAMPLES\\27_FIG3_EXAMPLES.py
-Output in the same folder: fig3_examples.png, fig3_maps.npz, fig3_selection.json, run_log.txt
-"""
 from datetime import datetime
 from pathlib import Path
 import gc
@@ -147,7 +133,7 @@ def main():
         else:
             compute(names, log)
         draw(log)
-        log('STATUS = STAGE27_PASSED | send fig3_examples.png')
+        log('STATUS = STAGE27_PASSED')
     except BaseException as error:
         log('STATUS = STAGE27_FAILED |', error); log(traceback.format_exc())
         raise

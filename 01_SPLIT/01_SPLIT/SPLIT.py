@@ -1,15 +1,3 @@
-# SPLIT.py  -  IMD2020 leakage-free 70/10/20 split, grouped by original photo folder
-# Leakage protection:
-#   1) every folder (original photo + all its tampered versions + masks) stays in ONE split
-#   2) folders whose authentic images are exact duplicates (MD5) or near-duplicates
-#      (dHash Hamming distance <= HAMMING_MAX) are merged into one group before splitting
-#   3) final assertions: no folder, no merged group, no duplicate original in two splits
-# Read-only on the dataset. Writes CSV lists + JSON summary only.
-# Run in Python IDLE with F5.
-# Folder layout: this program + its own reports live together:
-#   01_SPLIT\SPLIT.py
-#   01_SPLIT\reports\  (train/val/test.csv, split_summary.json, near_duplicates.csv, split_report.txt)
-
 import csv, json, random, hashlib, datetime
 from pathlib import Path
 from PIL import Image

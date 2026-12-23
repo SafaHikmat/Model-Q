@@ -1,28 +1,3 @@
-"""Stage22b - ONE-TIME Test of the control run: Control-O vs single Model-Q (same recipe, seed and architecture).
-Run in Python IDLE with F5.   MODE = 'SMOKE' (a few images per part)  ->  MODE = 'FULL' (about 1 h).
-Run it ONLY when nothing else uses the GPU. A part that already passed is skipped, so after a crash press F5 again.
-
-Question: is the gain of Model-Q caused by the training files (original vs re-saved JPEG Q95 4:4:4), and not by
-anything else? The two runs differ ONLY in the training/validation files:
-  Control-O : 22_ORIG_CONTROL\\checkpoints\\orig_r34_seed2026_FULL100\\best_checkpoint.pt  (original files)
-  Single-Q  : 10_Q95_TRAIN\\checkpoints\\q95_r34_seed2026_FULL100\\best_checkpoint.pt     (re-saved Q95 files)
-  Same ResNet34 + SRM model, recipe (TRAIN_Q95 / imd_engine), seed 2026, epochs 100 / min 40 / patience 15.
-
-Everything is fixed BEFORE this program; nothing is chosen here (predeclared):
-  - each checkpoint must match the SHA256 and epoch in its own freeze_policy.json
-  - thresholds: each model's own frozen single-model thresholds from freeze_policy.json (chosen on its validation
-    set, with no TTA), CASIA thresholds also used for CASIA v1; also F1 at 0.5 and pixel AP (no threshold)
-  - inference: one pass per image, NO flips (same as the validation that chose the thresholds), tiles 512, stride 384
-  - Test rows: the frozen leakage-free Test split (stage15 test_rows + read gate), two file versions of the same images
-    (original files, re-saved Q95 files), and CASIA v1 via the stage60 inventory
-  - paired bootstrap Single-Q minus Control-O: 10,000 resamples, seed 2026, clustered by group for CASIA v2 and
-    IMD2020, per image for CASIA v1 (same code as stage21)
-Parts: ctrl_orig_casia, ctrl_orig_imd, ctrl_q95_casia, ctrl_q95_imd, ctrl_v1,
-       q_orig_casia,    q_orig_imd,    q_q95_casia,    q_q95_imd,    q_v1
-
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\22_ORIG_CONTROL\\22b_TEST_CONTROL.py
-Results: 22_ORIG_CONTROL\\reports\\test22b_FULL\\<part>\\ + control_bootstrap.csv + summary.json + run log.
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -226,7 +201,7 @@ def finish(log):
     for r in rows:
         log(f"  {r['test']:10s} {r['metric']:13s} O {r['control_O']:.4f} Q {r['single_Q']:.4f} diff {r['diff']:+.4f} "
             f"[{r['ci_low']:+.4f}, {r['ci_high']:+.4f}] {r['significant']}")
-    log('STATUS = TEST22b_FULL_PASSED | send reports\\test22b_FULL_run_log.txt')
+    log('STATUS = TEST22b_FULL_PASSED')
 
 
 def main():

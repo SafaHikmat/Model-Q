@@ -1,29 +1,3 @@
-"""10_Q95_TRAIN - joint CASIA v2 + IMD2020 training on the NEW data (all images re-saved as JPEG q95).
-Run in Python IDLE with F5.
-
-Order:  MODE = 'SMOKE' (about 10 min, must pass)  ->  MODE = 'FULL'.
-If FULL is interrupted (power cut, restart): same settings + RESUME = True.
-
-Folder layout (put this file in its own folder next to 03_TRAIN and 04_JOINT):
-    IMD2020بري فاينل\\03_TRAIN\\imd_engine.py, TRAIN_IMD.py, casia_recipe\\   (used unchanged, SHA256 checked)
-    IMD2020بري فاينل\\04_JOINT\\joint_engine.py                              (used unchanged)
-    IMD2020بري فاينل\\10_Q95_TRAIN\\TRAIN_Q95.py                              (this file)
-
-WHAT CHANGES against the approved model (05_JOINT_JPEG):
-  1. DATA: D:\\dataset\\CASIA2_IMD2020_Q95 (step 3c). Every image (Au and Tp, CASIA and IMD2020) was re-saved
-     once from its original file as JPEG quality 95, 4:4:4, so all files share one quantization table.
-     Same frozen leakage-free splits, same images, same masks.
-     Validation images are now JPEG q95 too (before: original, uncompressed CASIA TIF).
-  2. EPOCHS (pilot for the supervisor's 100-epoch request): max 100, min 40, patience 15.
-     The cosine schedule is stretched over 100 epochs by the unchanged recipe.
-  3. READING: both datasets are read with the same PIL rules (imd_engine.load_pair). Before, CASIA was read
-     with cv2 from the materialized files with per-file SHA256; those hashes no longer apply to re-saved files.
-     Instead the SHA256 of q95_manifest.csv is recorded.
-WHAT DOES NOT CHANGE: ResNet18+SRM (or ResNet34+SRM), initial38 start, seed, crops, dihedral augmentation,
-  JPEG augmentation (p 0.5, quality 60-95, same hash 'jpeg05'), loss, optimizer, AMP, EMA, effective batch 8,
-  native tiled Validation, selection rule (mean of CASIA and IMD2020 Validation macro F1 under Au pixel FP cap 1%).
-Test: never in the read allowlist, never loaded.
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path

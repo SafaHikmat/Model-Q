@@ -1,28 +1,3 @@
-"""Stage24 - TruFor (public weights) on CASIA v1.0, with exactly the same images, masks and metric code as our model.
-Run in Python IDLE with F5. Test only: no training, no threshold is chosen, no weights change.
-
-Why: a fair comparison with a published method under one protocol. TruFor's own training lists (in TruFor-main)
-contain 847 of our 906 CASIA v2.0 test tampered images and all 398 IMD2020 test tampered images, so TruFor is
-tested ONLY on CASIA v1.0 (not in its training). CASIA v1 and v2 share source photos; this affects both models.
-
-Fixed BEFORE running (predeclared; the result is reported whatever it is):
-  model      TruFor public weights  TruFor-main\\test_docker\\weights\\trufor.pth.tar  (their config trufor.yaml)
-  images     stage60 inventory (Au 800 + Copy-Move 459 + Splicing 461), stage60 read_pair for the masks
-  input      as TruFor's own loader: PIL RGB, float / 256, full image (no resize), batch 1
-  output     tamper logit = pred[1] - pred[0] (softmax(pred)[1] = sigmoid of this); detection logit = TruFor 'det'
-  metrics    stage67 Collector + evaluate (the same code as our model), all thresholds 0.5 (TruFor has none
-             chosen on our validation set). AP and AUC need no threshold.
-  conditions original   : original files, decoded with PIL (TruFor's way)
-             Q100_420   : same JPEG 100 4:2:0 re-encoding as stage20b (OpenCV)
-             Q100_444   : same JPEG 100 4:4:4 re-encoding as stage20b (OpenCV); only the chroma sampling differs
-Order: MODE = 'SMOKE' (16 images, a few minutes) -> MODE = 'FULL' (1720 images x 3 conditions).
-Run it ONLY when nothing else uses the GPU (after the control run has finished).
-First install TruFor's 3 extra packages ONCE, in the IDLE Shell (not with py, which is another Python):
-    import subprocess, sys; subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--no-deps', 'timm', 'yacs', 'pyyaml'])
-  --no-deps keeps your CUDA PyTorch exactly as it is.
-Put this file in  C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\24_TRUFOR_V1\\24_TRUFOR_V1.py
-Output (inside this folder): reports\\test24_FULL\\<condition>\\histograms.npz + summary.json, reports\\test24_FULL_run_log.txt
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -182,7 +157,7 @@ def run(log):
                                              'results': {c: {k: res[c][k] for k in ('pooled_f1_0.5', 'macro_f1_0.5', 'macro_AP',
                                                                                     'detection_AUC', 'zero_overlap')}
                                                          for c in CONDITIONS}})
-        log('STATUS = TEST24_FULL_PASSED | send reports\\test24_FULL_run_log.txt')
+        log('STATUS = TEST24_FULL_PASSED')
 
 
 def main():

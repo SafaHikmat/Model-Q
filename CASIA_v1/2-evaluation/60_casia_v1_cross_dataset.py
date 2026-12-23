@@ -1,17 +1,3 @@
-"""IDLE/F5: Stage60 - cross-dataset TEST of the frozen final model on CASIA v1.0 (train v2 -> test v1).
-
-Model  : C_all6_flip4 = ResNet18+SRM x3 + ResNet34+SRM x3, native-resolution tiling, 4-flip TTA
-         (loaded with the SAME functions as stage52/56; no copy of model or tiling code here).
-Frozen : thresholds read from frozen_choice56.json (chosen on CASIA v2 Validation only):
-         primary 0.141 | low-miss 0.072 | block32 0.175. Also reported at the fixed 0.5.
-         Nothing is tuned on CASIA v1. No training. No weights change.
-Data   : Pham et al. 2019 release. Au = 800, Modified Tp/Tp/CM = 459, Modified Tp/Tp/Sp = 461 with mask
-         (1 Sp image has no mask -> excluded and listed). Non-binary masks -> mask > 127, listed.
-Limitation: CASIA v1 and v2 share source photographs -> this is not a fully independent test.
-
-Order: MODE = 'SMOKE' (16 images, minutes) -> 'FULL' (1720 images).
-Reports: a new folder under ./reports next to this file.
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -251,7 +237,7 @@ def run(folder):
     d = primary['detection']
     print(f"detection @0.5: acc {d['accuracy']:.4f} | TP {d['TP']} FP {d['FP']} FN {d['FN']} TN {d['TN']}")
     print('excluded:', [x['file'] for x in excluded], '| non-binary masks:', [x['mask'] for x in notes])
-    nxt = "now set MODE = 'FULL'" if MODE == 'SMOKE' else 'send summary.json and comparison_v2_v1.csv'
+    nxt = "now set MODE = 'FULL'" if MODE == 'SMOKE' else 'done'
     print(f'STATUS = V1_{MODE}_PASSED | {nxt}', flush=True)
 
 

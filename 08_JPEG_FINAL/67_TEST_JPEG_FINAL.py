@@ -1,23 +1,3 @@
-"""Stage67 (stage B) - ONE-TIME Test of the final model: joint training (CASIA v2 + IMD2020) + JPEG augmentation,
-ensemble C_all6_flip4 (3 x ResNet18 + 3 x ResNet34, 4 flips). Run in Python IDLE with F5.
-Approved by the supervisor on 2026-11-19 as the main model (the old CASIA-only model stays as the baseline).
-
-Everything is frozen BEFORE this program: models, ensemble and all thresholds come from stage66
-(08_JPEG_FINAL\\reports\\ens66_VALIDATION_*\\frozen_choice_JPEG.json, chosen on Validation only). Nothing is chosen here.
-
-Parts (each FULL part runs once; a part that already passed is skipped, so after a crash just press F5 again):
-  v2_test       CASIA v2 Test (906 Tp + 1507 Au), CASIA thresholds                         ~1 h
-  imd_test      IMD2020 Test (398 Tp + 82 Au), IMD2020 thresholds                         ~1 h
-  v1            CASIA v1 (920 Tp + 800 Au, never used for training), CASIA thresholds      ~0.5 h
-  v2_test_jpeg  CASIA v2 Test re-compressed in memory at JPEG 95/85/75/65 (as stage63), CASIA thresholds   ~3.5 h
-Reported for every part (predeclared): pixel macro F1 at the frozen primary threshold (main number) and at 0.5,
-pooled F1 (all tampered pixels together, as IMDL-BenCo) at both, pixel AP, block32 F1, zero-overlap images,
-Au pixel FP, detection AUC, detection accuracy / balanced accuracy / Au flagged at the frozen detection threshold
-and at 0.5, 95% bootstrap CI of the macro F1 (IMD2020: clustered by original-photo folder), and per tamper type.
-Order: MODE = 'SMOKE' (~10 min, a few images per part, writes nothing that counts) -> MODE = 'FULL' (~6 h, overnight).
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\08_JPEG_FINAL\\67_TEST_JPEG_FINAL.py
-Run it ONLY when nothing else uses the GPU.
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -413,7 +393,7 @@ def finish(choice, log):
         log(f"  {t['test_set']:9s} new {t['new_macro_f1_primary']:.4f} | old {t['old_macro_f1_primary']:.4f} | "
             f"new@.5 {t['new_macro_f1_0.5']:.4f} old@.5 {t['old_macro_f1_0.5']:.4f} | AUC new {t['new_detection_AUC']:.3f} old {t['old_detection_AUC']:.3f}")
     log('  CASIA v2 Test compressed: ' + ' | '.join(f'{k} {v:.4f}' for k, v in jpeg.items()))
-    log('STATUS = TEST67_FULL_PASSED | send reports\\test67_FULL\\summary.json and run_log.txt')
+    log('STATUS = TEST67_FULL_PASSED')
 
 
 def main():

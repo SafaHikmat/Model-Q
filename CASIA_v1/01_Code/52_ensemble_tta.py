@@ -1,24 +1,3 @@
-"""IDLE/F5: Stage52 POST-HOC ensemble + flip TTA of the three frozen native RGB+SRM models.
-
-No training. Weights are never changed. Reuses the exact stage51 modules (tiling,
-stitching, metrics, read audit) from the Stage51_Evaluation_Code folder.
-
-Order of use (change MODE only):
-  1) MODE = 'SMOKE'       -> 16 Validation images, checks that everything runs (minutes)
-  2) MODE = 'VALIDATION'  -> 1135 Validation images, compares 4 predeclared configurations,
-                             picks the best by Validation macro F1 under the Au pixel FP cap 1%,
-                             and freezes config + threshold to frozen_choice52.json
-  3) MODE = 'TEST'        -> 2413 Test images, ONLY the frozen configuration at the frozen
-                             threshold. One run only. Report it as a post-hoc experiment.
-
-Predeclared configurations (raw logits are averaged, sigmoid after averaging, the same
-rule stage51 uses for overlapping tiles):
-  A_single2028        seed2028 only, no TTA (must reproduce the stage49/50 Validation numbers)
-  B_single2028_flip4  seed2028, average of 4 flips (identity, horizontal, vertical, both)
-  C_ensemble3         seeds 2026+2027+2028, no TTA
-  D_ensemble3_flip4   seeds 2026+2027+2028 x 4 flips (12 passes)
-Image detection: max tile logit per pass (stage51 rule), then mean over passes, then sigmoid.
-"""
 from datetime import datetime
 from pathlib import Path
 import gc
@@ -282,7 +261,7 @@ def run(folder):
         for n, p in paired.items():
             print(f"{n} minus A: {p['mean_difference']:+.4f} (95% CI {p['CI95_low']:+.4f} to {p['CI95_high']:+.4f})")
         print('\nFROZEN CHOICE =', best['config'], '| threshold =', best['threshold'], flush=True)
-        print("STATUS = ENS52_VALIDATION_PASSED | send summary.json and comparison52.csv", flush=True)
+        print("STATUS = ENS52_VALIDATION_PASSED", flush=True)
         return
 
     # TEST: exactly the frozen choice at the frozen threshold, stage51 metric code
@@ -297,7 +276,7 @@ def run(folder):
                       'read_audit': audit_summary, 'weights_updated': False, 'thresholds_tuned_on_Test': False})
     print(f"TEST {name} | macro F1 = {result['macro_f1']:.4f} | AP = {result['macro_pixel_AP_exact']:.4f} | "
           f"AUC = {result['detection']['AUC']:.4f} | zero overlap = {result['zero_overlap']}", flush=True)
-    print('STATUS = ENS52_TEST_PASSED | send summary.json', flush=True)
+    print('STATUS = ENS52_TEST_PASSED', flush=True)
 
 
 def main():

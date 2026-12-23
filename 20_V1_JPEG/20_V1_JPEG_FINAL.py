@@ -1,27 +1,3 @@
-"""Stage20 - CASIA v1 under JPEG re-compression for the FINAL model (3 x ResNet34, Q95 data), Mesorch quality levels.
-Run in Python IDLE with F5. Test only: no training, no threshold is chosen here, no weights change.
-
-Why: stage69 ran this test for the PREVIOUS model (6 models, 05_JOINT_JPEG). Chapter 4 reports the FINAL model, so the
-same test is repeated on it, with the quality levels of Mesorch (AAAI 2025, Table 2): JPEG 100, 90, 80, 70, 60, 50.
-It also checks one point: the previous model lost 0.050 pooled F1 from the original files to JPEG 100
-(Mesorch lost 0.009). A smaller drop for the final model would show less dependence on compression traces.
-
-Fixed BEFORE running (predeclared):
-  model       stage12 B_R34x3_flip4 (q95_r34_seed2026/2027/2028_FULL100, 4 flips = 12 passes), SHA256 checked,
-              loaded with the stage15 code (same as the one-time Test)
-  thresholds  the frozen CASIA thresholds of stage12 - nothing is chosen here
-  images      CASIA v1 (920 Tp + 800 Au), the stage60 inventory, as stage15 part new_v1
-  conditions  original (reproduction check: must match stage15 new_v1, macro 0.582 / pooled 0.746, tolerance 0.002)
-              and JPEG 100, 90, 80, 70, 60, 50, re-compressed in memory with the stage63 function (OpenCV, whole
-              image, mask unchanged), the same as stage69
-  reported    for EVERY condition, whatever the result: pooled F1 at 0.5 (to compare with Mesorch), macro F1 at the
-              frozen threshold and at 0.5, pixel AP, detection AUC, zero-overlap images, Au pixel FP, per tamper type
-Each condition is one part; a part that already passed is skipped, so after a crash press F5 again.
-Order: MODE = 'SMOKE' (~10 min, a few images, writes nothing that counts) -> MODE = 'FULL' (about 2-3 h).
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\20_V1_JPEG\\20_V1_JPEG_FINAL.py
-Output (inside this folder): reports\\test20_FULL\\summary.json and reports\\test20_FULL_run_log.txt
-Run it ONLY when nothing else uses the GPU.
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -129,7 +105,7 @@ def run(log):
                 f"pooled {r['pooled_f1_0.5']:.4f} vs {ref['pooled_f1_0.5']:.4f}")
             require(abs(r['macro_f1_primary'] - ref['macro_f1_primary']) <= REPRO_TOL and
                     abs(r['pooled_f1_0.5'] - ref['pooled_f1_0.5']) <= REPRO_TOL,
-                    'Reproduction check FAILED: original differs from stage15. Stop and send the run log.')
+                    'Reproduction check FAILED: original differs from stage15. Stop.')
         summary = {'status': 'PART_PASSED' if MODE == 'FULL' else 'PART_SMOKE_PASSED', 'condition': c, 'mode': MODE,
                    'model': choice['config'], 'results': r, 'reproduction_check': repro,
                    'minutes': (time.perf_counter() - t0) / 60, 'frozen_choice': str(path),
@@ -174,7 +150,7 @@ def finish(ref, log):
         log(f'  {m:15s}' + ''.join(f'{v[c]:8.3f}' for c in CONDITIONS))
     d = ours['original']['pooled_f1_0.5'] - ours['Q100']['pooled_f1_0.5']
     log(f'  Drop original -> JPEG 100 (final model): {d:.3f}')
-    log('STATUS = TEST20_FULL_PASSED | send reports\\test20_FULL_run_log.txt')
+    log('STATUS = TEST20_FULL_PASSED')
 
 
 def main():

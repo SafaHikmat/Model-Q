@@ -1,36 +1,3 @@
-"""05_JOINT_JPEG (ResNet34) - the same JPEG-augmented joint training as TRAIN_JOINT_JPEG.py, with the ResNet34 encoder.
-Run in Python IDLE with F5.
-
-Why (2026-11-17): the earlier final models used 3 x ResNet18 + 3 x ResNet34. The JPEG-augmented models exist only as
-ResNet18 (seeds 2026/2027/2028). These three ResNet34 runs give the same 18+34 structure, in case the supervisor
-approves the JPEG-augmented joint model as the main model. If not, they stay unused.
-The ONLY difference from TRAIN_JOINT_JPEG.py is MODEL_NAME = 'r34' (ResNet34 encoder, built exactly as in
-03_TRAIN / CASIA stage55: ImageNet ResNet34 encoder + initial38 decoder/heads/SRM branch). Same data, same JPEG plan
-(same hash, so the same images get the same JPEG quality as in the ResNet18 run of the same seed), same schedule.
-Use RUN_R34_JPEG_SEEDS.py to train the three seeds one after the other.
-
----- original description of TRAIN_JOINT_JPEG.py (ResNet18) ----
-
-Order:  MODE = 'SMOKE' (about 10 min)  ->  MODE = 'FULL' (about 10-12 h).
-If FULL is interrupted: same settings + RESUME = True.
-
-Why: stage63 showed that CASIA v2 Validation macro F1 of the CASIA-only model falls from 0.757 to 0.201 after one
-mild re-compression (JPEG quality 95) and to 0.014 at quality 85 (joint model: 0.748 -> 0.359 -> 0.088).
-CASIA v1 images are JPEG (median quality 84; copy-move mostly 75). The model depends on fragile compression traces.
-
-ONE controlled change against 04_JOINT (joint_r18_seed2026_FULL): JPEG augmentation of the Train images.
-Everything else is identical and reused, unchanged, from 04_JOINT / 03_TRAIN (SHA256 checked): ResNet18 + SRM,
-initial38 start, seed 2026, data, crops, dihedral augmentation, loss, optimizer, schedule, AMP, EMA, 40 epochs,
-native tiled Validation on ORIGINAL (uncompressed) CASIA v2 and IMD2020 Validation, same selection rule.
-
-JPEG augmentation (predeclared 2026-11-10, before any result of this stage was seen):
-  for every Train image in every epoch, a deterministic hash of (seed, epoch, image name) decides:
-    with probability 0.5 the WHOLE parent image is JPEG-encoded and decoded in memory (OpenCV, quality drawn
-    uniformly from 60..95) BEFORE the 512 crop is taken; otherwise the image is used unchanged.
-  Masks, valid masks and labels are never changed. No file is written. Validation and Test are never compressed.
-Evaluation afterwards (predeclared): stage63 (CASIA v2 Validation at Q95/85/75/65) and stage62-style CASIA v1
-test, comparing this model with joint_r18_seed2026_FULL (same seed, same data, no JPEG augmentation).
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path

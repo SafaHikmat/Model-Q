@@ -1,23 +1,3 @@
-"""IDLE/F5: Stage63 - Is JPEG compression a cause of the weak CASIA v1 result?  (diagnostic, no training)
-
-Part A (CPU): estimate the JPEG quality of every CASIA v1 image from its quantization table
-              (mean of the luminance table versus the standard libjpeg table -> estimated quality Q).
-Part B (GPU): re-compress every CASIA v2 VALIDATION image in memory at JPEG quality 95 / 85 / 75 / 65
-              (no file is written) and measure how much two single models lose:
-                casia_only : native_rgb_srm_seed2026 (CASIA v2 Train)              thr 0.213
-                joint      : joint_r18_seed2026_FULL (CASIA v2 + IMD2020 Train)    thr from its CASIA v2 Validation
-              Same masks, same thresholds, no TTA. Also split by the original file format (TIF vs JPG).
-Uses only CASIA v2 Validation and CASIA v1 file headers. CASIA v2 Test is never read. CASIA v1 pixels are
-not used for any metric here. Nothing is tuned. No weights change.
-
-Predeclared reading of the result (2026-11-10, before any number was seen):
-  If casia_only loses >= 0.10 macro F1 at the quality closest to the CASIA v1 median, JPEG compression is a
-  major cause of the CASIA v1 drop, and a JPEG-augmentation training run is justified.
-  If it loses < 0.05, compression is a minor cause and JPEG augmentation is unlikely to help much.
-
-Order : MODE = 'SMOKE' (16 images) -> MODE = 'FULL' (1135 Validation images x 5 conditions x 2 models).
-Run it ONLY when no training is running on the GPU.
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -199,7 +179,7 @@ def run(folder):
               f"{r.get('macro_f1_Tp_tif', float('nan')):7.4f} {r.get('macro_f1_Tp_jpg', float('nan')):7.4f} "
               f"{r['macro_AP']:7.4f} {r['detection_AUC']:7.4f}")
     if MODE == 'FULL': print(f'\nVERDICT (predeclared rule, Q{closest}, casia_only drop {drop:+.4f}): {verdict}')
-    nxt = "now set MODE = 'FULL'" if MODE == 'SMOKE' else 'send summary.json and jpeg_sensitivity63.csv'
+    nxt = "now set MODE = 'FULL'" if MODE == 'SMOKE' else 'done'
     print(f'STATUS = JPEG63_{MODE}_PASSED | {nxt}', flush=True)
 
 

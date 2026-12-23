@@ -1,21 +1,3 @@
-"""Stage19 - JPEG robustness on the IMD2020 Test split, for the FINAL model and the PREVIOUS model.
-The same test as stage17 (CASIA v2 Test), now on IMD2020, so Chapter 4 has the robustness result for both datasets:
-  - the ORIGINAL IMD2020 Test files (82 Au + 398 Tp) are decoded, then re-compressed IN MEMORY at JPEG 95 / 85 / 75 / 65
-    (the same s63.recompress function as stage17 and stage67). Files on disk are never changed.
-  - models and thresholds are the frozen ones (stage12 for the final model, stage66 for the previous model),
-    IMD2020 thresholds. NOTHING is chosen here. No weights change.
-  - only the listed IMD2020 Test files can be opened (read gate from stage15).
-  - condition 'none' (no re-compression) must reproduce the stage15 results (new_orig_imd / old_orig_imd).
-    If it does not, the program stops: that would mean something changed.
-Bootstrap CIs are clustered by original photo (as stage15 for IMD2020).
-This is a robustness measurement only; it is not used to choose anything. The result is reported whatever it is.
-
-Run in Python IDLE with F5.   MODE = 'SMOKE' (~10 min, a few images)  ->  MODE = 'FULL' (several hours, overnight).
-Run it ONLY when nothing else uses the GPU. A model that already passed is skipped, so after a crash press F5 again.
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\19_IMD_JPEG\\19_JPEG_TEST_IMD.py
-Output (inside this folder): reports\\jpeg19_FULL\\new\\summary.json, reports\\jpeg19_FULL\\old\\summary.json,
-                             reports\\run_log_FULL.txt (send this file when it finishes)
-"""
 from datetime import datetime
 from pathlib import Path
 import gc
@@ -140,7 +122,7 @@ def run(log):
             repro = {'stage15': ref, 'this_program': got, 'difference': got - ref}
             log(f'REPRODUCTION CHECK {kind}: stage15 {ref:.4f} | this program {got:.4f} | difference {got - ref:+.4f}')
             require(abs(got - ref) <= REPRO_TOL, 'Reproduction check FAILED: the no-recompression result differs from '
-                                                 'stage15. Stop and send run_log_FULL.txt. Nothing is reported.')
+                                                 'stage15. Stop. Nothing is reported.')
         summary = {'status': 'JPEG19_MODEL_PASSED' if MODE == 'FULL' else 'JPEG19_SMOKE_PASSED', 'mode': MODE,
                    'model_kind': kind, 'model': choice['config'], 'frozen_choice': str(path), 'thresholds_IMD2020': thr,
                    'source_files': 'original IMD2020 Test files, re-compressed in memory (stage63 recompress, OpenCV)',
@@ -153,7 +135,7 @@ def run(log):
 
     if MODE == 'FULL':
         table(log)
-        log('STATUS = JPEG19_FULL_PASSED | send reports\\run_log_FULL.txt')
+        log('STATUS = JPEG19_FULL_PASSED')
     else:
         log("STATUS = JPEG19_SMOKE_PASSED | now set MODE = 'FULL' (the log above shows the time per image)")
 

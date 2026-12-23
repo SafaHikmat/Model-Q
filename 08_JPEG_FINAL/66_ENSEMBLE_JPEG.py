@@ -1,33 +1,3 @@
-"""Stage66 (stage A) - JPEG-augmented joint models: choose the ensemble and freeze ALL thresholds on VALIDATION ONLY.
-Run in Python IDLE with F5.   MODE = 'SMOKE' (about 5 min)  ->  MODE = 'VALIDATION' (about 2-3 h).
-
-Why: if the supervisor approves the JPEG-augmented joint model (CASIA v2 + IMD2020 + JPEG augmentation) as the main
-model, its final ensemble and thresholds must be fixed BEFORE any Test image is seen. This program does only that.
-Test is never read here. The Test evaluation (stage B) is a separate program, run once, only after the decision.
-
-Models (05_JOINT_JPEG, all FULL runs passed, same recipe, same data, same JPEG plan; only encoder and seed differ):
-  jointjpeg_r18_seed2026/2027/2028_FULL  (ResNet18 + SRM)      jointjpeg_r34_seed2026/2027/2028_FULL  (ResNet34 + SRM)
-Configs (same as CASIA stage56 and IMD2020 04_ENSEMBLE):
-  A_R18x3_flip4   3 x ResNet18 x 4 flips (id, h, v, hv)     12 passes
-  B_R34x3_flip4   3 x ResNet34 x 4 flips                    12 passes
-  C_all6_flip4    all six models x 4 flips                  24 passes
-  Combination: mean of the stitched pixel logits (flipped back) and mean of the image detection logits
-               (detection logit of one pass = max tile logit), sigmoid after averaging.
-Rules (predeclared 2026-11-18, before any number of this stage was seen):
-  CHOICE    : highest mean of (CASIA v2 Validation macro F1, IMD2020 Validation macro F1), each at its own threshold
-              under the Au pixel FP cap 1%; a config is eligible only if BOTH caps are met (same rule as the training).
-  Frozen per dataset (CASIA, IMD2020) for the chosen config:
-    primary   = threshold of the best constrained Validation macro F1
-    low_miss  = lowest threshold whose macro F1 is within 0.002 of the best and Au pixel FP <= 1%
-    block32   = threshold of the best Validation macro block F1 (32x32, block score = max probability) under Au block FP <= 1%
-    detection = image-level threshold with the highest Validation balanced accuracy (grid 0.001..0.999; ties -> the
-                one closest to 0.5). The fixed 0.5 is also reported, as before.
-  Reproduction check: every single model (identity pass only) must reproduce its training Validation F1 on BOTH
-  datasets (difference <= 0.0005).
-No training, no weight changes, no compression of Validation images, Test never read.
-
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\08_JPEG_FINAL\\66_ENSEMBLE_JPEG.py
-"""
 from datetime import datetime
 from pathlib import Path
 import gc
@@ -371,7 +341,7 @@ def run(folder, log):
               'joint_engine_sha256': E.sha256(JOINT04 / 'joint_engine.py'),
               'frozen_on': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
               'selected_on': 'Validation only; rules predeclared in the file header',
-              'Test': 'not read. Stage B (Test, once) runs only after the supervisor decides.'}
+              'Test': 'not read. The test is a separate program, run once.'}
     E.atomic_json(folder / 'frozen_choice_JPEG.json', choice)
     E.atomic_json(folder / 'summary.json', {'status': 'ENS66_VALIDATION_PASSED', 'comparison': table,
                   'paired_cluster_bootstrap': paired, 'reproduction_check': checks,
@@ -396,7 +366,7 @@ def run(folder, log):
             f"{f['block32_threshold']:.3f} | detection {dc['threshold']:.3f} (bal.acc {dc['balanced_accuracy']:.3f}, "
             f"Au flagged {dc['Au_flagged']}/{dc['Au_total']}; at 0.5: {d5['balanced_accuracy']:.3f}, "
             f"{d5['Au_flagged']}/{d5['Au_total']})")
-    log('STATUS = ENS66_VALIDATION_PASSED | Test not read | send summary.json and run_log.txt')
+    log('STATUS = ENS66_VALIDATION_PASSED | Test not read')
 
 
 def main():

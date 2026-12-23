@@ -1,32 +1,3 @@
-"""Stage12 (Q95 data) - choose the ensemble and freeze ALL thresholds on VALIDATION ONLY.
-Run in Python IDLE with F5.   MODE = 'SMOKE' (about 5 min)  ->  MODE = 'VALIDATION' (about 3-4 h).
-Copy of 08_JPEG_FINAL/66_ENSEMBLE_JPEG.py (same rules, same metrics); only the models and the data source change.
-
-Models (10_Q95_TRAIN, all FULL runs passed, same recipe, data CASIA2_IMD2020_Q95, max 100 epochs):
-  q95_r18_seed2026/2027/2028_FULL100  (ResNet18 + SRM)      q95_r34_seed2026/2027/2028_FULL100  (ResNet34 + SRM)
-Data: D:\\dataset\\CASIA2_IMD2020_Q95 (all images JPEG q95 4:4:4), Validation rows of q95_manifest.csv only.
-  Read gate: only Validation files are in the allowlist; Train and Test cannot be opened.
-Configs:
-  A_R18x3_flip4   3 x ResNet18 x 4 flips (id, h, v, hv)     12 passes
-  B_R34x3_flip4   3 x ResNet34 x 4 flips                    12 passes
-  C_all6_flip4    all six models x 4 flips                  24 passes
-  Combination: mean of the stitched pixel logits (flipped back) and mean of the image detection logits
-               (detection logit of one pass = max tile logit), sigmoid after averaging.
-Rules (the SAME predeclared rules as stage66, 2026-11-18; copied before any number of this stage was seen):
-  CHOICE    : highest mean of (CASIA v2 Validation macro F1, IMD2020 Validation macro F1), each at its own threshold
-              under the Au pixel FP cap 1%; a config is eligible only if BOTH caps are met.
-  Frozen per dataset (CASIA, IMD2020) for the chosen config:
-    primary   = threshold of the best constrained Validation macro F1
-    low_miss  = lowest threshold whose macro F1 is within 0.002 of the best and Au pixel FP <= 1%
-    block32   = threshold of the best Validation macro block F1 (32x32, block score = max probability) under Au block FP <= 1%
-    detection = image-level threshold with the highest Validation balanced accuracy (grid 0.001..0.999; ties -> the
-                one closest to 0.5). The fixed 0.5 is also reported.
-  Reproduction check: every single model (identity pass only) must reproduce its training Validation F1 on BOTH
-  datasets (difference <= 0.0005).
-No training, no weight changes, no extra compression of Validation images, Test never read.
-
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\12_Q95_ENSEMBLE\\12_ENSEMBLE_Q95.py
-"""
 from datetime import datetime
 from pathlib import Path
 import gc
@@ -364,7 +335,7 @@ def run(folder, log):
               'joint_engine_sha256': E.sha256(JOINT04 / 'joint_engine.py'),
               'frozen_on': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
               'selected_on': 'Validation only; rules predeclared in the file header',
-              'Test': 'not read. Stage B (Test, once) runs only after the supervisor decides.'}
+              'Test': 'not read. The test is a separate program, run once.'}
     E.atomic_json(folder / 'frozen_choice_Q95.json', choice)
     E.atomic_json(folder / 'summary.json', {'status': 'ENS12_VALIDATION_PASSED', 'comparison': table,
                   'paired_cluster_bootstrap': paired, 'reproduction_check': checks,
@@ -389,7 +360,7 @@ def run(folder, log):
             f"{f['block32_threshold']:.3f} | detection {dc['threshold']:.3f} (bal.acc {dc['balanced_accuracy']:.3f}, "
             f"Au flagged {dc['Au_flagged']}/{dc['Au_total']}; at 0.5: {d5['balanced_accuracy']:.3f}, "
             f"{d5['Au_flagged']}/{d5['Au_total']})")
-    log('STATUS = ENS12_VALIDATION_PASSED | Test not read | send summary.json and run_log.txt')
+    log('STATUS = ENS12_VALIDATION_PASSED | Test not read')
 
 
 def main():

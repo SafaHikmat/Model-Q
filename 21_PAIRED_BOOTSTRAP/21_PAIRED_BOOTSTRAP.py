@@ -1,16 +1,3 @@
-"""Stage21 - Paired cluster bootstrap: final model (Model-Q) vs previous model (Model-O), Test, original files.
-Run in Python IDLE with F5 (CPU only, about 1 minute). No model, no GPU, no Test image is opened.
-Reads only the saved per-image histograms of stage15 and stage67. Nothing is chosen here: each model keeps
-its own frozen thresholds.
-
-Per tampered image: difference = Model-Q - Model-O (macro F1 at frozen threshold, F1 at 0.5, exact pixel AP).
-Bootstrap: 10,000 resamples, seed 2026, clustered by group (original photo) for CASIA v2 and IMD2020.
-CASIA v1 has no group IDs, so it is resampled per image (v1 images can share source photos: state this).
-A difference is "proven" when its whole 95% CI is above zero.
-
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\21_PAIRED_BOOTSTRAP\\21_PAIRED_BOOTSTRAP.py
-Results are saved in the same folder: paired_bootstrap_results.csv and run_log.txt
-"""
 from pathlib import Path
 import csv
 import json

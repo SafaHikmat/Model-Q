@@ -1,13 +1,3 @@
-"""IDLE/F5: CASIA v1.0 - read-only inventory (Pham et al. 2019 release: 'CASIA 1.0 dataset' + 'CASIA 1.0 groundtruth').
-
-Nothing is changed, moved or deleted. It reads file names, image sizes and mask values, and writes a
-report folder next to this script. The folder layout is discovered, not assumed:
-  - every sub-folder is listed with its file counts (folder_tree)
-  - images are classified by name: Au_* = authentic, Sp_* / Tp_* = tampered
-  - masks are the image files under the ground-truth folder
-  - each tampered image is matched to a mask by name (ignoring a trailing _gt / _mask), and this is
-    reported SEPARATELY for every tampered folder (the release has an original and a modified copy).
-"""
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -128,7 +118,7 @@ def main():
     print(json.dumps({k: summary[k] for k in ('files_total', 'images_by_role', 'masks_total', 'problems')}, indent=1))
     for folder, s in per_folder.items():
         print(f"{folder}: tampered {s['tampered_images']} | with mask {s['with_mask']} | without {s['without_mask']} | size differs {s['mask_size_differs']}")
-    print('STATUS = CASIA1_CHECK_DONE | send summary.json from', out, flush=True)
+    print('STATUS = CASIA1_CHECK_DONE', out, flush=True)
 
 
 if __name__ == '__main__':

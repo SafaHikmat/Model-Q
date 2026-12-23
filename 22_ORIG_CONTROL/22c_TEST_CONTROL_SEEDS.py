@@ -1,24 +1,3 @@
-"""Stage22c - ONE-TIME Test of the control runs for seeds 2027 and 2028, then the 3-seed analysis (2026, 2027, 2028).
-Run in Python IDLE with F5.   MODE = 'SMOKE' (a few images per part)  ->  MODE = 'FULL' (about 2-3 h).
-Run it ONLY after orig_r34_seed2028_FULL100 has finished, and when nothing else uses the GPU.
-A part that already passed is skipped, so after a crash press F5 again.
-
-Pairs (each pair differs ONLY in the training/validation files; same model, recipe, epochs and seed):
-  seed s: Control-O = 22_ORIG_CONTROL\\...\\orig_r34_seed<s>_FULL100  vs  Model-Q member = 10_Q95_TRAIN\\...\\q95_r34_seed<s>_FULL100
-  Seed 2026 was tested once by stage22b (reports\\test22b_FULL); its saved results are reused, not recomputed.
-  Seeds 2027 and 2028 are tested here with exactly the stage22b procedure (one pass, no flips, tiles 512 / stride 384,
-  each model's own frozen single-model thresholds from its freeze_policy.json, CASIA thresholds also for CASIA v1).
-Analysis fixed BEFORE running (predeclared; nothing is chosen here):
-  - per seed: macro F1 (frozen thr), F1 at 0.5, pixel AP for both models on 5 test sets
-  - mean and SD over the 3 seeds
-  - format drop = F1(original files) - F1(re-saved Q95 files), per model and seed, for CASIA v2 and IMD2020
-  - paired bootstrap on the per-image difference averaged over the 3 seeds:
-      (a) Model-Q member minus Control-O on each test set
-      (b) drop of Control-O minus drop of Model-Q member (CASIA v2, IMD2020)
-    10,000 resamples, seed 2026, clustered by group for CASIA v2 / IMD2020, per image for CASIA v1
-Put this file in   C:\\Users\\ASUS\\OneDrive\\Pictures\\IMD2020بري فاينل\\22_ORIG_CONTROL\\22c_TEST_CONTROL_SEEDS.py
-Results: 22_ORIG_CONTROL\\reports\\test22c_FULL\\<part>\\ + seeds_table.csv + seeds_bootstrap.csv + summary.json + run log.
-"""
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -275,7 +254,7 @@ def finish(log):
     log('\nPaired bootstrap on per-image differences averaged over the 3 seeds (95% CI):')
     for r in rows:
         log(f"  {r['comparison'][:52]:52s} {r['test']:22s} {r['metric']:13s} {r['diff']:+.4f} [{r['ci_low']:+.4f}, {r['ci_high']:+.4f}] {r['significant']}")
-    log('STATUS = TEST22c_FULL_PASSED | send reports\\test22c_FULL_run_log.txt')
+    log('STATUS = TEST22c_FULL_PASSED')
 
 
 def main():

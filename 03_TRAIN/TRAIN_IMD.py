@@ -1,22 +1,3 @@
-"""03_TRAIN - IMD2020 native training, same recipe as the final CASIA six-model ensemble.
-Run in Python IDLE with F5. One model per run (6 runs in total):
-
-    MODEL = 'r18'  SEED = 2026 / 2027 / 2028      (ResNet18 + SRM, CASIA stage47/48)
-    MODEL = 'r34'  SEED = 2026 / 2027 / 2028      (ResNet34 + SRM, CASIA stage55)
-
-Order for each MODEL:  MODE = 'SMOKE' once (2 tiny epochs, ~5-10 min)  ->  MODE = 'FULL' per seed.
-If a FULL run is interrupted: same settings + RESUME = True.
-
-Initialization = the SAME untrained-on-CASIA weights CASIA started from (initial38: ImageNet ResNet18
-encoder + decoder/heads/SRM branch initialised with seed 2026). ResNet34: ImageNet ResNet34 encoder +
-the same non-encoder tensors. Nothing learned on CASIA is used.
-
-Folder layout:
-    <parent>\\01_SPLIT\\reports\\...            (frozen split, read only)
-    <parent>\\03_TRAIN\\TRAIN_IMD.py, imd_engine.py, casia_recipe\\...
-    <parent>\\03_TRAIN\\reports\\<run>\\          (logs, history, summary - small files)
-    <parent>\\03_TRAIN\\checkpoints\\<run>\\      (last.pt / best_checkpoint.pt - large)
-"""
 from datetime import datetime
 from pathlib import Path
 import importlib.util
@@ -214,7 +195,7 @@ def main():
         log(f"Validation macro F1 {v['macro_f1_constrained']:.4f} (thr {v['threshold_constrained']:.3f}, "
             f"Au FP {v['au_pixel_fp_rate_constrained']:.4f}) | AP {v['macro_ap']:.4f} | AUC {v['detection_auc']:.4f}")
         log(f"Peak GPU memory {summary['peak_cuda_allocated_mib']:.0f} MiB | total {(time.perf_counter() - started) / 3600:.2f} h")
-        log('Test: not evaluated. Send summary.json and run_log.txt.')
+        log('Test: not evaluated.')
     except BaseException as error:
         E.atomic_json(report_dir / 'failure.json', {'status': 'IMD_FAILED', 'error': str(error),
                                                     'traceback': traceback.format_exc()})
